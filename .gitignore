@@ -3,3 +3,4 @@ logs
 __pycache__
 build
 pyboot_redis.egg-info
+pyboot_etcdv3_browser.egg-info
