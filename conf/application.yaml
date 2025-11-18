@@ -1,0 +1,50 @@
+application:
+  name: Pyboot etcdv3 browser Application
+  version: 1.0.1-beta  
+  server:
+    port: ${env:SERVER_PORT:8080}
+    host: ${env:SERVER_HOST:0.0.0.0}
+    workers: 1
+  
+logging:
+  level: ${env:LOG_LEVEL:INFO}
+  config: conf/logback.yaml
+
+features:
+  enabled: true
+  api_url: "https://api.${application.server.host}:${application.server.port}/v1"
+
+dataflowx:  
+  pybatisplus:
+    root: conf
+    pattern: /**/*Mapper.xml
+  datasource:
+    ds04:
+      url: sqlite:///db/etcdv3.db
+      test: select 1
+  web:
+    cors:
+      allow_origins: 
+        - '*'
+      allow_methods: '*'
+      allow_header: '*'
+      allow_credentials: yes
+      expose_headers: '*'
+    jwt:
+      ttl_minutes: 21600
+      secret: 'replace-with-256-bit-secret'      # 32 字节以上
+      filter:
+        paths:
+          - '/etcdv3/api'
+          - '/etcdv3/api/**'
+        excludes:
+          - '/**/login'
+    static:
+      root: web
+      mapping:
+        # /html3: app/ETCDV3
+        # /app3: app/ETCDV3
+    proxy:
+      enabled: on
+
+
