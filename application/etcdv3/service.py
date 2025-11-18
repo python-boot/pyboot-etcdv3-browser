@@ -161,6 +161,15 @@ class EtcdV3Service:
             cnt = self.userMapper.updateconfig(id, node_name, node_host, node_port, node_demo, ctime)
         else:
             cnt = self.userMapper.addconfig(id, node_name, node_host, node_port, node_demo, ctime)
+            
+            
+        if not old:
+            if 'group' in config and config['group']:
+                self.savegroup(id, config['group'])
+            
+            if 'search' in config and config['search']:
+                for search in config['search']:
+                    self.saveonesearch(id, search)                
         
         return cnt
     

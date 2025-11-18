@@ -92,7 +92,7 @@ $.v3browser.model = {
             let date = new Date()
             node.createtime = date.Format('yyyy-MM-dd HH:mm:ss');
             
-			$.app.postJson(API_URL+'/proxy/api', node, function(c){
+			$.app.postJson(API_URL+'/config/saveone', node, function(c){
 				// CONFIG = c.data
 				// // CONFIG = $.extends.json.toobject($.app.localStorage.getItem(NODES_KEY, "{}"))
 				
@@ -103,9 +103,7 @@ $.v3browser.model = {
 				
 				CONFIG.nodes.push(node);
 				$.v3browser.model.saveLocalConfig()
-			},null, null,{
-				'x-target-url':API_URL+'/config/saveone'
-			})
+			},null, null)
 			
             
 
@@ -166,8 +164,7 @@ $.v3browser.model = {
 
             node.updatetime = date.Format('yyyy-MM-dd HH:mm:ss');
 			
-			
-			$.app.postJson(API_URL+'/proxy/api', node, function(c){
+			$.app.postJson(API_URL+'/config/saveone', node, function(c){
 				// CONFIG = c.data
 				// // CONFIG = $.extends.json.toobject($.app.localStorage.getItem(NODES_KEY, "{}"))
 				
@@ -177,29 +174,22 @@ $.v3browser.model = {
 				$.app.show(node.node_name +　'连接信息保存成功');
 				
 				$.v3browser.model.saveLocalConfig()
-			},null, null,{
-				'x-target-url':API_URL+'/config/saveone'
-			})
+			},null, null)
 
             return idx;
         }else{
             let date = new Date()
-            node.createtime = date.Format('yyyy-MM-dd HH:mm:ss');
+            node.createtime = date.Format('yyyy-MM-dd HH:mm:ss');			
 			
-			$.app.postJson(API_URL+'/proxy/api', node, function(c){
-				// CONFIG = c.data
-				// // CONFIG = $.extends.json.toobject($.app.localStorage.getItem(NODES_KEY, "{}"))
+			console.error(node)
+			
+			$.app.postJson(API_URL+'/config/saveone', node, function(c){
 				
-				// if(CONFIG.nodes == null){
-				// 	CONFIG.nodes = []
-				// }
 				$.app.show(node.node_name +　'连接信息保存成功');
 				
 				CONFIG.nodes.push(node);
 				$.v3browser.model.saveLocalConfig()
-			},null, null,{
-				'x-target-url':API_URL+'/config/saveone'
-			})
+			},null, null)
 			
             return -1;
         }
