@@ -5,7 +5,9 @@ application:
     port: ${env:SERVER_PORT:8080}
     host: ${env:SERVER_HOST:0.0.0.0}
     workers: 1
-  
+  main:
+    web-application: true
+
 logging:
   level: ${env:LOG_LEVEL:INFO}
   config: conf/logback.yaml
